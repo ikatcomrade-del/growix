@@ -1,18 +1,19 @@
-GROWIX WEBSITE — STATIC HOSTING PACKAGE
+GROWIX WEBSITE — RENDER STATIC SITE PACKAGE
 
-Contents:
-- index.html: complete responsive single-page website
-- assets/growix-logo.webp: supplied GROWIX logo
+Files:
+- index.html: English website with Arabic language toggle and Oman-focused SEO metadata
+- privacy-policy.html: English / Arabic privacy policy
+- sitemap.xml: Homepage and privacy policy URLs
+- robots.txt: Crawler rules and sitemap location
+- google907e92c01325c5e8.html: Existing Google Search Console verification file
+- assets/: GROWIX logo
 
-Preview:
-Open index.html in a modern browser.
+Render settings:
+- Service type: Static Site
+- Build Command: leave blank
+- Publish Directory: GROWIX-website-ready-for-Render/growix-website (when deploying from the full repository)
 
-Deploy to Render (free Static Site):
-1. Create a GitHub repository and upload index.html plus the assets folder.
-2. In Render, choose New > Static Site and connect that repository.
-3. Set Build Command to blank (or leave default if accepted).
-4. Set Publish Directory to .
-5. Click Create Static Site / Deploy.
-
-Your site is not published until you complete the hosting steps in your own account.
-The portfolio cards are explicitly concept examples, not verified client work.
+Notes:
+- The website uses external Unsplash image URLs for the digital-marketing photo section and Google Fonts for typography; internet access is required to load them.
+- Search ranking is not guaranteed. Google controls crawling, indexing and ranking.
+- Replace the illustrative portfolio concepts with verified client work before presenting them as completed projects.
