@@ -11,6 +11,7 @@ const allowedOrigins = (process.env.ALLOWED_ORIGINS || "https://growix-v2rx.onre
 const model = process.env.GEMINI_MODEL || "gemini-4-hydrogen";
 
 app.disable("x-powered-by");
+app.set("trust proxy", 1);
 app.use(helmet());
 app.use(cors({
   origin(origin, callback) {
