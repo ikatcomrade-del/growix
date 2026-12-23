@@ -1,1 +1,3 @@
-User-agent: *\nAllow: /\nSitemap: https://growix-v2rx.onrender.com/sitemap.xml\n
+User-agent: *
+Allow: /
+Sitemap: https://growix-v2rx.onrender.com/sitemap.xml
