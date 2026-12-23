@@ -34,7 +34,7 @@ setLanguage(arabic);
   const log=document.createElement('div');log.className='chat-log';log.setAttribute('aria-live','polite');
   const form=document.createElement('form');form.className='chat-form';const input=document.createElement('input');input.type='text';input.maxLength=500;input.placeholder='Ask about our services…';input.setAttribute('aria-label','Your message');input.required=true;
   const send=document.createElement('button');send.type='submit';send.textContent='Send';form.append(input,send);
-  const note=document.createElement('div');note.className='chat-note';note.textContent='Messages are sent to Google Gemini to generate replies. Please do not share sensitive or confidential information. See our Privacy Policy.';
+  const note=document.createElement('div');note.className='chat-note';note.textContent='Messages are sent to Google Gemini to generate replies. Please do not share sensitive or confidential information. ';const privacyLink=document.createElement('a');privacyLink.href='privacy-policy.html';privacyLink.textContent='Privacy Policy';privacyLink.style.color='var(--cyan)';note.append(privacyLink);
   panel.append(head,log,form,note);document.body.append(launch,panel);
   function bubble(message,who){const el=document.createElement('div');el.className='chat-bubble '+(who||'');el.textContent=message;log.append(el);log.scrollTop=log.scrollHeight;}
   bubble(isArabic()?'مرحبًا بك في GROWIX! اسأل عن خدماتنا الرقمية.':'Hi! Welcome to GROWIX. Ask about SEO, social media, digital ads, branding, websites or AI video editing.');
@@ -61,7 +61,7 @@ setLanguage(arabic);
   launch.addEventListener('click',()=>toggle(!panel.classList.contains('open')));close.addEventListener('click',()=>toggle(false));
   form.addEventListener('submit',async e=>{e.preventDefault();const q=input.value.trim();if(!q)return;bubble(q,'user');input.value='';send.disabled=true;send.textContent=isArabic()?'...':'…';const reply=await answer(q);bubble(reply,'bot');send.disabled=false;send.textContent=isArabic()?'إرسال':'Send';});
   const languageButton=document.getElementById('lang');
-  if(languageButton)languageButton.addEventListener('click',()=>{const ar=isArabic();launch.textContent=ar?'مساعد GROWIX':'Chat with GROWIX';input.placeholder=ar?'اكتب سؤالك…':'Ask about our services…';send.textContent=ar?'إرسال':'Send';});
+  if(languageButton)languageButton.addEventListener('click',()=>{const ar=isArabic();launch.textContent=ar?'مساعد GROWIX':'Chat with GROWIX';input.placeholder=ar?'اكتب سؤالك…':'Ask about our services…';send.textContent=ar?'إرسال':'Send';note.firstChild.textContent=ar?'تُرسل الرسائل إلى Google Gemini لإنشاء الردود. يرجى عدم مشاركة معلومات حساسة أو سرية. ':'Messages are sent to Google Gemini to generate replies. Please do not share sensitive or confidential information. ';privacyLink.textContent=ar?'سياسة الخصوصية':'Privacy Policy';});
   document.querySelectorAll('.card').forEach(card=>{
     card.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||document.body.classList.contains('reduce'))return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;card.style.setProperty('--pointer-x',(x*100)+'%');card.style.setProperty('--pointer-y',(y*100)+'%');card.style.transform='perspective(900px) rotateX('+((.5-y)*4)+'deg) rotateY('+((x-.5)*5)+'deg) translateY(-5px)';});
     card.addEventListener('pointerleave',()=>{card.style.transform='';});
