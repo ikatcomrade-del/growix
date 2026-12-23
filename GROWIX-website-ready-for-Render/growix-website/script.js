@@ -29,18 +29,18 @@ setLanguage(arabic);
   const launch=document.createElement('button');launch.id='growix-chat-launch';launch.className='chat-launch';launch.type='button';launch.textContent='Chat with GROWIX';launch.setAttribute('aria-expanded','false');launch.setAttribute('aria-controls','growix-chat-panel');
   const panel=document.createElement('section');panel.id='growix-chat-panel';panel.className='chat-panel';panel.setAttribute('aria-label','GROWIX chat assistant');
   const head=document.createElement('div');head.className='chat-head';
-  const title=document.createElement('div');const strong=document.createElement('strong');strong.textContent='GROWIX Assistant';const sub=document.createElement('small');sub.textContent='Website chat preview · No messages are stored';title.append(strong,sub);
+  const title=document.createElement('div');const strong=document.createElement('strong');strong.textContent='GROWIX Assistant';const sub=document.createElement('small');sub.textContent='AI-powered website assistant';title.append(strong,sub);
   const close=document.createElement('button');close.className='chat-close';close.type='button';close.textContent='×';close.setAttribute('aria-label','Close chat');head.append(title,close);
   const log=document.createElement('div');log.className='chat-log';log.setAttribute('aria-live','polite');
   const form=document.createElement('form');form.className='chat-form';const input=document.createElement('input');input.type='text';input.maxLength=500;input.placeholder='Ask about our services…';input.setAttribute('aria-label','Your message');input.required=true;
   const send=document.createElement('button');send.type='submit';send.textContent='Send';form.append(input,send);
   const note=document.createElement('div');note.className='chat-note';note.textContent='Messages are sent to Google Gemini to generate replies. Please do not share sensitive or confidential information. ';const privacyLink=document.createElement('a');privacyLink.href='privacy-policy.html';privacyLink.textContent='Privacy Policy';privacyLink.style.color='var(--cyan)';note.append(privacyLink);
-  if(isArabic()){launch.textContent='مساعد GROWIX';strong.textContent='مساعد GROWIX';sub.textContent='مساعد الموقع · محادثة مباشرة بالذكاء الاصطناعي';input.placeholder='اكتب سؤالك…';send.textContent='إرسال';note.firstChild.textContent='تُرسل الرسائل إلى Google Gemini لإنشاء الردود. يرجى عدم مشاركة معلومات حساسة أو سرية. ';privacyLink.textContent='سياسة الخصوصية';}
+  if(isArabic()){launch.textContent='مساعد GROWIX';strong.textContent='مساعد GROWIX';sub.textContent='مساعد الموقع بالذكاء الاصطناعي';input.placeholder='اكتب سؤالك…';send.textContent='إرسال';note.firstChild.textContent='تُرسل الرسائل إلى Google Gemini لإنشاء الردود. يرجى عدم مشاركة معلومات حساسة أو سرية. ';privacyLink.textContent='سياسة الخصوصية';}
   panel.append(head,log,form,note);document.body.append(launch,panel);
   function bubble(message,who){const el=document.createElement('div');el.className='chat-bubble '+(who||'');el.textContent=message;log.append(el);log.scrollTop=log.scrollHeight;}
   bubble(isArabic()?'مرحبًا بك في GROWIX! اسأل عن خدماتنا الرقمية.':'Hi! Welcome to GROWIX. Ask about SEO, social media, digital ads, branding, websites or AI video editing.');
   const chatHistory=[];
-  const chatApiUrl=window.GROWIX_CHAT_API_URL||'https://growix-chat-api.onrender.com/api/chat';
+  const chatApiUrl=window.GROWIX_CHAT_API_URL||'https://growix-vser.onrender.com/api/chat';
   async function answer(q){
     chatHistory.push({role:'user',text:q});
     const recent=chatHistory.slice(-8);
