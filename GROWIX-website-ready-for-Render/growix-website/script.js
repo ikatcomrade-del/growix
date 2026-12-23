@@ -34,23 +34,32 @@ setLanguage(arabic);
   const log=document.createElement('div');log.className='chat-log';log.setAttribute('aria-live','polite');
   const form=document.createElement('form');form.className='chat-form';const input=document.createElement('input');input.type='text';input.maxLength=500;input.placeholder='Ask about our services…';input.setAttribute('aria-label','Your message');input.required=true;
   const send=document.createElement('button');send.type='submit';send.textContent='Send';form.append(input,send);
-  const note=document.createElement('div');note.className='chat-note';note.textContent='Preview assistant: automated topic guidance only, not a live AI service. Please do not enter sensitive or confidential information.';
+  const note=document.createElement('div');note.className='chat-note';note.textContent='Messages are sent to Google Gemini to generate replies. Please do not share sensitive or confidential information. See our Privacy Policy.';
   panel.append(head,log,form,note);document.body.append(launch,panel);
   function bubble(message,who){const el=document.createElement('div');el.className='chat-bubble '+(who||'');el.textContent=message;log.append(el);log.scrollTop=log.scrollHeight;}
-  bubble('Hi! Welcome to GROWIX. Ask about SEO, social media, digital ads, branding, websites or AI video editing.');
-  function answer(q){
-    const t=q.toLowerCase();
-    if(/video|reel|edit|فيديو|تحرير|ريلز/.test(t))return 'We offer AI-assisted reels, promotional videos, product videos and social ad creatives. Tell us what type of video you need. WhatsApp: +968 7531 3474.';
-    if(/seo|google|search|تحسين|جوجل/.test(t))return 'Our SEO service focuses on technical website health, relevant content and local search visibility in Oman. Rankings are not guaranteed. Contact us to discuss your website.';
-    if(/social|instagram|content|سوشيال|تواصل/.test(t))return 'GROWIX can help with social media planning, content creation, design and community engagement. Share your business type with our team.';
-    if(/price|cost|pricing|سعر|تكلفة/.test(t))return 'Pricing depends on the service, scope and deliverables. Request a tailored quotation at sainabafaisal11@gmail.com or WhatsApp +968 7531 3474.';
-    if(/contact|whatsapp|email|اتصال|واتساب|بريد/.test(t))return 'Email: sainabafaisal11@gmail.com · WhatsApp: +968 7531 3474 · Instagram: @Growixdigitalmarketing.';
-    if(/brand|website|design|هوية|موقع|تصميم/.test(t))return 'We provide branding, visual design and responsive website experiences. Tell us about your goals and we can discuss the right scope.';
-    return 'Thanks for your message. This is a website chat preview, not a live AI model yet. Contact our team at sainabafaisal11@gmail.com or WhatsApp +968 7531 3474 for a personal reply.';
+  bubble(isArabic()?'مرحبًا بك في GROWIX! اسأل عن خدماتنا الرقمية.':'Hi! Welcome to GROWIX. Ask about SEO, social media, digital ads, branding, websites or AI video editing.');
+  const chatHistory=[];
+  const chatApiUrl=window.GROWIX_CHAT_API_URL||'https://growix-chat-api.onrender.com/api/chat';
+  async function answer(q){
+    chatHistory.push({role:'user',text:q});
+    const recent=chatHistory.slice(-8);
+    try{
+      const response=await fetch(chatApiUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:recent})});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(data.error||'Chat service unavailable');
+      if(typeof data.reply!=='string'||!data.reply.trim())throw new Error('Empty assistant response');
+      chatHistory.push({role:'model',text:data.reply.trim()});
+      return data.reply.trim();
+    }catch(error){
+      chatHistory.pop();
+      return isArabic()
+        ? 'المساعد الذكي غير متاح مؤقتًا. يمكنك التواصل معنا عبر واتساب +968 7531 3474 أو البريد sainabafaisal11@gmail.com.'
+        : 'The AI assistant is temporarily unavailable. Please contact us on WhatsApp +968 7531 3474 or email sainabafaisal11@gmail.com.';
+    }
   }
   function toggle(open){panel.classList.toggle('open',open);launch.setAttribute('aria-expanded',String(open));if(open)input.focus();}
   launch.addEventListener('click',()=>toggle(!panel.classList.contains('open')));close.addEventListener('click',()=>toggle(false));
-  form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;bubble(q,'user');input.value='';window.setTimeout(()=>bubble(answer(q),'bot'),180);});
+  form.addEventListener('submit',async e=>{e.preventDefault();const q=input.value.trim();if(!q)return;bubble(q,'user');input.value='';send.disabled=true;send.textContent=isArabic()?'...':'…';const reply=await answer(q);bubble(reply,'bot');send.disabled=false;send.textContent=isArabic()?'إرسال':'Send';});
   const languageButton=document.getElementById('lang');
   if(languageButton)languageButton.addEventListener('click',()=>{const ar=isArabic();launch.textContent=ar?'مساعد GROWIX':'Chat with GROWIX';input.placeholder=ar?'اكتب سؤالك…':'Ask about our services…';send.textContent=ar?'إرسال':'Send';});
   document.querySelectorAll('.card').forEach(card=>{
